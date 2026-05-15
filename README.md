@@ -28,6 +28,18 @@ O sistema solicita e-mail e senha e valida os dados consultando a tabela `usuari
 
 ## 2.2 Funcionalidades de Vídeos e Listas
 
+### Catálogo e Interação
+* **Visualização:** Listagem completa de filmes e séries com detalhes técnicos.
+* **Sistema de Curtidas:** Usuários podem curtir e descurtir vídeos. O sistema controla a duplicidade (um like por usuário por vídeo) através da tabela `usuario_curtida` e atualiza o contador global em tempo real.
+* **Validações:** O sistema valida a integridade dos dados de entrada, como formato de e-mail e confirmação de senha.
+
+### Gestão de Séries e Filmes
+* **Especialização:** Uso de herança para distinguir atributos de Filmes (Diretor, Duração) e Séries (Temporadas, Episódios).
+* **Situação das Séries:** Implementação da interface `Situacao` para exibir o status atual das séries (Em Andamento, Encerrada ou Cancelada).
+
+### Listas de Reprodução
+* **Personalização:** Criação, edição e exclusão de listas.
+* **Gerenciamento de Conteúdo:** Adição e remoção dinâmica de vídeos às listas do usuário logado.
 ### Catálogo de Vídeos
 
 O usuário pode visualizar todos os vídeos disponíveis no catálogo. O sistema exibe informações como título e descrição dos conteúdos cadastrados.
@@ -61,24 +73,17 @@ O usuário pode excluir listas de reprodução existentes, removendo também as 
 
 # 3. Estrutura do Banco de Dados
 
-O banco de dados relacional PostgreSQL é composto pelas seguintes tabelas principais:
+O banco de dados PostgreSQL utiliza o conceito de herança de tabela (Class Table Inheritance) para otimizar o armazenamento.
 
-| Tabela             | Colunas                | Função                           |
-| ------------------ | ---------------------- | -------------------------------- |
-| `usuario`          | id, nome, email, senha | Armazena usuários cadastrados    |
-| `video`            | id, titulo, descricao  | Armazena os vídeos cadastrados   |
-| `lista_reproducao` | id, nome, usuario_id   | Armazena listas de reprodução    |
-| `lista_video`      | lista_id, video_id     | Associação entre listas e vídeos |
-
-Exemplo de associação:
-
-```text
-lista_id=1, video_id=3
-lista_id=1, video_id=7
-```
-
----
-
+| Tabela | Função |
+| :--- | :--- |
+| `usuario` | Armazena credenciais e dados de perfil. |
+| `video` | Tabela base com atributos comuns (Título, Ano, Gênero, Curtidas). |
+| `filme` | Extensão da tabela vídeo com dados de Direção e Duração. |
+| `serie` | Extensão da tabela vídeo com Temporadas, Episódios e Situação. |
+| `lista_reproducao` | Cabeçalho das listas criadas pelos usuários. |
+| `lista_video` | Tabela associativa (N:N) que vincula vídeos às listas. |
+| `usuario_curtida` | Gerencia o relacionamento (N:N) de curtidas entre usuários e vídeos. |
 # 4. Funcionamento do Sistema
 
 ## 4.1 Fluxo Geral
