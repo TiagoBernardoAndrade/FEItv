@@ -1,5 +1,3 @@
--- FEItv - Execute no pgAdmin com o banco "feitv" selecionado
-
 CREATE TABLE usuario (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
